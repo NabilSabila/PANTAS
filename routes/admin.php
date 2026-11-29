@@ -29,7 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('aktivitas', [AktivitasController::class, 'index'])->name('aktivitas');
         // Sebelumnya hanya index/edit/update/destroy; create/store diperlukan tombol Tambah Pengguna.
         // Route::resource('pengguna', PenggunaController::class)->only(['index', 'edit', 'update', 'destroy'])->parameters(['pengguna' => 'id']);
-        Route::resource('pengguna', PenggunaController::class)->except('show')->parameters(['pengguna' => 'id']);
+        Route::resource('pengguna', PenggunaController::class)->only(['index', 'edit', 'update', 'destroy'])->parameters(['pengguna' => 'id']);
         Route::resource('jadwal', JadwalController::class)->except('show')->parameters(['jadwal' => 'id']);
         Route::resource('rute', RuteController::class)->except('show')->parameters(['rute' => 'id']);
         Route::resource('edukasi', EdukasiController::class)->except('show')->parameters(['edukasi' => 'id']);
